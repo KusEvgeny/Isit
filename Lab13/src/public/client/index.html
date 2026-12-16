@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Учёт офисного оборудования</title><link rel="stylesheet" href="css/styles.css"></head>
+<body>
+  <div id="login-screen" class="container">
+    <form id="login-form" class="card" novalidate>
+      <h1>Вход в систему</h1>
+      <label for="login-email">Email</label><input id="login-email" type="email" value="anna@example.com" autocomplete="username"><div class="error" id="error-email"></div>
+      <label for="login-password">Пароль</label><input id="login-password" type="password" value="123456" autocomplete="current-password"><div class="error" id="error-password"></div>
+      <div class="error" id="error-login"></div><button id="login-button" type="submit" class="primary">Войти</button>
+      <p>Тестовые сотрудники (пароль 123456): anna@example.com — руководитель; igor@example.com и maria@example.com — сотрудники.</p>
+    </form>
+  </div>
+  <div id="main-screen" hidden>
+    <div class="topbar"><strong>Учёт офисного оборудования</strong><span><span id="user-name"></span> <span id="user-role" class="badge"></span> <button id="logout-button">Выйти</button></span></div>
+    <div class="container">
+      <form id="equipment-form" class="card" novalidate>
+        <h2>Новое оборудование</h2>
+        <label for="equipment-title">Название</label><input id="equipment-title" type="text"><div class="error" id="error-title"></div>
+        <label for="equipment-inventory">Инвентарный номер</label><input id="equipment-inventory" type="text" maxlength="50"><div class="error" id="error-inventory"></div>
+        <label for="equipment-description">Описание</label><textarea id="equipment-description"></textarea><div class="error" id="error-description"></div>
+        <label for="equipment-category">Категория</label><select id="equipment-category"></select><div class="error" id="error-category"></div>
+        <label for="equipment-employee">Ответственный сотрудник</label><select id="equipment-employee"></select><div class="error" id="error-employee"></div>
+        <div class="error" id="error-form"></div><button id="equipment-button" type="submit" class="primary">Добавить оборудование</button>
+      </form>
+      <form id="search-form" class="card" novalidate>
+        <h2>Поиск по оборудованию</h2>
+        <div class="toolbar">
+          <input id="fts-input" type="text" placeholder="Например: ноутбуки, Dell монитор или категория">
+          <button type="submit" class="primary">Найти</button>
+        </div>
+        <div id="fts-info" class="hint"></div>
+        <ul id="fts-results" class="search-results"></ul>
+      </form>
+      <h2>Список оборудования</h2>
+      <div class="toolbar"><select id="status-filter"><option value="">Все статусы</option><option value="in_use">В работе</option><option value="in_repair">На ремонте</option><option value="archived">В архиве</option></select><input id="search-input" type="text" placeholder="Поиск по названию..."><button id="refresh-button">Обновить</button></div>
+      <div id="message" class="message" hidden></div>
+      <table id="equipment-table"><thead><tr><th>№</th><th>Инвентарный номер</th><th>Название</th><th>Категория</th><th>Статус</th><th>Ответственный</th><th>Действия</th></tr></thead><tbody id="equipment-body"></tbody></table>
+    </div>
+  </div>
+  <script src="js/config.js"></script><script src="js/api.js"></script><script src="js/app.js"></script>
+</body></html>
